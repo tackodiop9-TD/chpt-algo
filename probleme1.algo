@@ -1,0 +1,48 @@
+ALGORITHM probleme1
+VAR
+  array_tab1 : ARRAY[1...4]OF INTEGER[3,1,7,9];//declaration et initialisation d'un tableau
+  array_tab2 : ARRAY[1...5]OF STRING[2,4,3,1,9];//declaration et initialisation d'un tableau
+  i,j: INTEGER;//compteurs pour les boucles
+  found: BOOLEAN:= FALSE;//variable booleenne
+BEGIN
+sum:=0;//initialisation de la variable somme
+//parcours du tableau array_tab1 pour calculer la somme des elements
+I:=1;
+REPEAT
+    found:FALSE;//on suppose que l'element tab1 n'est pas dans tab2
+    j:=1;
+    REPEAT
+    //verifier si l'element existe dans tab1 exixte dans tab2
+    IF (tab1[j]=tab2[j]) THEN
+        found:=TRUE;//l'element existe dans tab2
+        set_instructions
+    END_IF
+    j:=j+1;
+    UNTIL (j>tab2.LENGTH OR found=TRUE);//on arrete si on a trouve l'element ou si on a parcouru tout tab2
+    IF (found=FALSE) THEN
+        sum:=sum+tab1[i];//ajouter l'element a la somme si il n'existe pas dans tab2
+    END_IF
+    i:=i+1;
+UNTIL (i>tab1.LENGTH);//on arrete si on a parcouru tout tab1
+// trouver les elements de tab1 qui sont dans tab2 et qui sont pas dans tab1
+    i:=1;
+REPEAT
+    found:=FALSE;//on suppose que l'element tab2 n'est pas dans tab1
+    j:=1;
+    REPEAT
+    //verifier si l'element existe dans tab2 exixte dans tab1
+    IF (tab2[j]=tab1[j]) THEN
+        found:=TRUE;//l'element existe dans tab1
+        set_instructions
+    END_IF
+    j:=j+1;
+    UNTIL (j>tab1.LENGTH OR found=TRUE);//on arrete si on a trouve l'element ou si on a parcouru tout tab1
+    //si l'element de tab2 n'est pas dans tab1 on l'ajoute a la somme des elements
+    IF (found=FALSE) THEN 
+        sum:=sum+tab2[i];//ajouter l'element a la somme si il n'existe pas dans tab1
+    END_IF
+    i:=i+1;
+UNTIL (i>tab2.LENGTH);//on arrete si on a parcouru tout tab2
+WRITE("La somme des elements de tab1 qui ne sont pas dans tab2 et des elements de tab2 qui ne sont pas dans tab1 est : ", sum);
+
+END
